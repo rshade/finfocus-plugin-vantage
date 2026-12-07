@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## [0.1.2](https://github.com/rshade/finfocus-plugin-vantage/compare/v0.1.1...v0.1.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** bump golang.org/x/net to v0.60.0 ([#139](https://github.com/rshade/finfocus-plugin-vantage/issues/139)) ([fc16ef6](https://github.com/rshade/finfocus-plugin-vantage/commit/fc16ef658b6ff3d1123c51479bd130c4a7a20d70))
+* **release:** remove the docker publish workflow ([#122](https://github.com/rshade/finfocus-plugin-vantage/issues/122)) ([2e8e70d](https://github.com/rshade/finfocus-plugin-vantage/commit/2e8e70d743dcda76441cc910fc3ce2ee747be5e4))
+
+
+### Documentation
+
+* add the FinFocus logo to the README ([#168](https://github.com/rshade/finfocus-plugin-vantage/issues/168)) ([590edd7](https://github.com/rshade/finfocus-plugin-vantage/commit/590edd7d651a40b59fbd71f9b22fa40b865c406b))
+* link Vantage and FinFocus from the README ([#138](https://github.com/rshade/finfocus-plugin-vantage/issues/138)) ([02537f3](https://github.com/rshade/finfocus-plugin-vantage/commit/02537f32f333217dadb297e20d37b662238dca12))
+
 ## [0.1.1](https://github.com/rshade/finfocus-plugin-vantage/compare/v0.1.0...v0.1.1) (2026-10-06)
 
 
