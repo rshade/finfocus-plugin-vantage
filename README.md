@@ -1,5 +1,8 @@
 # FinFocus Vantage Plugin
 
+![FinFocus](assets/finfocus-logo-horizontal-light.svg#gh-light-mode-only)
+![FinFocus](assets/finfocus-logo-horizontal-dark.svg#gh-dark-mode-only)
+
 A FinFocus gRPC cost source that retrieves imported actual cloud costs from
 Vantage Cost Reports. Projected costs and pricing estimates are unavailable.
 
