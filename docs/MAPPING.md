@@ -36,10 +36,10 @@ change this cost basis. The response contains one result per row, with no monthl
 extrapolation or currency conversion. RPC amounts use `float64` because that is
 the protobuf field type; the API wrapper retains decimal strings.
 
-The query uses Vantage's date-only bounds. Returned buckets are restricted to
-`start <= timestamp < end`, so a row on the exclusive end date is excluded.
-Use UTC midnight boundaries for complete daily costs; partial days are not
-prorated. Empty reports return no results rather than a fabricated zero charge.
+The query uses Vantage's date-only bounds. The plugin keeps a daily bucket
+when `day_start < end` and `day_end > start`, using UTC midnight boundaries.
+Partial days retain their full cost and original timestamp. A day that starts
+exactly at the exclusive end is excluded. Empty reports return no results.
 Vantage's billing import delay can leave recent periods empty.
 
 Pagination follows the page number in `links.next`. The RPC token is opaque to

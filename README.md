@@ -40,8 +40,8 @@ legacy clients can supply routing tags. The plugin infers common AWS services
 from resource types or ARNs. Other services require a `service` tag containing
 Vantage's exact service name.
 
-Daily rows use the interval `start <= timestamp < end`. A default request
-fetches all Vantage pages; callers that explicitly request pagination receive
+The plugin includes the full cost of each UTC day that overlaps `[start, end)`.
+A default request fetches all Vantage pages. Callers that request pagination receive
 `next_page_token`. Mixed currencies are rejected. Non-USD rows require a
 validated FOCUS record so FinFocus can identify their billing currency.
 

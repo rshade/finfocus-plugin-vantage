@@ -370,6 +370,7 @@ func mapCosts(
 	if resp == nil {
 		return nil, status.Error(codes.DataLoss, "Vantage returned no response")
 	}
+	start, end := req.GetStart().AsTime(), req.GetEnd().AsTime()
 	currency := ""
 	for _, row := range resp.Costs {
 		if row == nil {
@@ -379,8 +380,9 @@ func mapCosts(
 		if err != nil {
 			return nil, err
 		}
-		if item.GetTimestamp().AsTime().Before(req.GetStart().AsTime()) ||
-			!item.GetTimestamp().AsTime().Before(req.GetEnd().AsTime()) {
+		// Vantage stamps the whole UTC day at midnight, even for a partial first day.
+		day := item.GetTimestamp().AsTime()
+		if !day.Before(end) || !day.Add(hoursPerDay*time.Hour).After(start) {
 			continue
 		}
 		if rowCurrency != "" {

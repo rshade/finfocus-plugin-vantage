@@ -55,9 +55,10 @@ can arrive days after usage; an empty result does not establish zero spend.
 
 ## Results and limitations
 
-The plugin returns daily rows in the half-open interval `[start, end)`.
-Vantage date filters use UTC calendar dates; partial-day intervals include only
-matching daily timestamps. FinFocus sums rows into resource totals. Default
+The plugin includes every UTC day that overlaps `[start, end)`. For example,
+a query from December 1 at 10:00 UTC to December 4 at 00:00 UTC includes the
+full costs for December 1, 2, and 3. Use midnight boundaries to avoid counting
+the same day in adjacent windows. FinFocus sums rows into resource totals. Default
 queries follow every page because current core clients consume one response.
 Explicit `page_size`/`page_token` requests receive a page and its continuation.
 
