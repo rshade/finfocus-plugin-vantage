@@ -11,6 +11,7 @@ import (
 	pbc "github.com/rshade/finfocus-spec/sdk/go/proto/finfocus/v1"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"github.com/rshade/finfocus-plugin-vantage/internal/vantageapi"
 )
@@ -110,6 +111,45 @@ func TestMapCostsHonorsWindowAndAccountOverride(t *testing.T) {
 	}
 	if _, nilErr := mapCosts(req, "aws", nil); status.Code(nilErr) != codes.DataLoss {
 		t.Fatal("nil response accepted")
+	}
+}
+
+func TestMapCostsIncludesOverlappingDays(t *testing.T) {
+	first := time.Date(2026, time.December, 1, 0, 0, 0, 0, time.UTC)
+	response := &vantageapi.CostsResponse{Costs: []*vantageapi.CostRow{
+		{Amount: "10", Currency: "USD", AccruedAt: "2026-11-30"},
+		{Amount: "11", Currency: "USD", AccruedAt: "2026-12-01"},
+		{Amount: "12", Currency: "USD", AccruedAt: "2026-12-02"},
+		{Amount: "13", Currency: "USD", AccruedAt: "2026-12-03"},
+		{Amount: "14", Currency: "USD", AccruedAt: "2026-12-04"},
+	}}
+	for _, tc := range []struct {
+		name       string
+		start, end time.Time
+		want       int
+	}{
+		{"midnight boundaries", first, first.AddDate(0, 0, 3), 3},
+		{"partial first day", first.Add(10 * time.Hour), first.AddDate(0, 0, 3), 3},
+		{"within one day", first.Add(10 * time.Hour), first.Add(11 * time.Hour), 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			req := testRequest()
+			req.Start = timestamppb.New(tc.start)
+			req.End = timestamppb.New(tc.end)
+			got, err := mapCosts(req, "aws", response)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(got.GetResults()) != tc.want {
+				t.Fatalf("got %d days, want %d", len(got.GetResults()), tc.want)
+			}
+			for i, row := range got.GetResults() {
+				want := first.AddDate(0, 0, i)
+				if at := row.GetTimestamp().AsTime(); !at.Equal(want) {
+					t.Errorf("row %d timestamp = %v, want %v", i, at, want)
+				}
+			}
+		})
 	}
 }
 
